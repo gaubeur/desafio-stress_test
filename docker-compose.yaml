@@ -1,0 +1,13 @@
+services:
+  stress-test:
+    # Usa a imagem Docker construída a partir do Dockerfile
+    build:
+      context: .
+      dockerfile: Dockerfile
+    # Define o ponto de entrada e os argumentos.
+    # Você pode alterar estes valores diretamente aqui ou passá-los na linha de comando.
+    entrypoint:
+      - /server
+      - --url=http://google.com
+      - --requests=1000
+      - --concurrency=10
